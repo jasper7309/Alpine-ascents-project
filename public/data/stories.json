@@ -1,0 +1,10 @@
+{
+  "eyebrow": "08 / Lessons from the trail",
+  "title": "The best stories are the ones that bring everyone home",
+  "lead": "These short teaching vignettes are fictional composites. Each highlights a habit that helps real teams make better decisions.",
+  "stories": [
+    { "title": "The summit can wait", "place": "High ridge · Early afternoon", "story": "A team reached its planned turnaround time with the summit still in view. They stopped, checked the forecast again, and chose the descent. Rain arrived as they reached sheltered ground.", "lesson": "Agree on a turnaround time before the climb, and treat it as a team decision rather than a test of will." },
+    { "title": "The quiet check-in", "place": "Glacier approach · Morning", "story": "One partner grew unusually quiet and started lagging. A private check-in revealed early signs of exhaustion. The team slowed down, ate, and changed the plan before the problem grew.", "lesson": "Notice changes in each other, speak plainly, and make it easy to ask for a pause." },
+    { "title": "A better first day", "place": "Local crag · Spring", "story": "A new climber spent the day learning to tie in, belay, and check equipment with an instructor instead of chasing a difficult route. They left with skills they could repeat safely.", "lesson": "A modest objective with good instruction is a strong start to a long climbing life." }
+  ]
+}

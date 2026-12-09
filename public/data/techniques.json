@@ -1,0 +1,12 @@
+{
+  "eyebrow": "03 / Build the craft",
+  "title": "Good technique begins before the climb",
+  "lead": "Strong mountain days are built on repeatable habits. Practice the basics in a controlled setting before relying on them in remote terrain.",
+  "steps": [
+    { "number": "01", "title": "Read the route", "text": "Study maps, guidebooks, recent conditions, access notes, and descent options. Identify decision points and agree on a turnaround time." },
+    { "number": "02", "title": "Move with balance", "text": "Keep your center over your feet, use small deliberate steps, and pause before exposed moves. Efficient movement saves energy for the way down." },
+    { "number": "03", "title": "Communicate clearly", "text": "Use agreed commands, confirm that everyone is ready, and speak up early when something feels wrong. Short, clear check-ins prevent avoidable confusion." },
+    { "number": "04", "title": "Practice systems", "text": "Learn knots, belaying, navigation, and rescue skills from a qualified instructor. Rehearse until each partner can check the system calmly." }
+  ],
+  "fieldTip": { "label": "Partner check", "text": "Before leaving the ground, check harness, knot, belay, helmet, and the route plan together. Say each check out loud." }
+}

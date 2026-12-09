@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Alpine Ascents guide
+
+- Keep the homepage route as a thin TanStack adapter around plain-JavaScript `.jsx` section components, with editorial content fetched from `/data/*.json`; this preserves the requested no-backend, editable-data approach.
+- Load Bootstrap 5 from the root document head and keep Alpine Ascents styling in semantic plain CSS tokens; this follows the requested Bootstrap implementation without Tailwind or shadcn UI.

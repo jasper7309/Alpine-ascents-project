@@ -1,0 +1,12 @@
+{
+  "eyebrow": "05 / Know what can change",
+  "title": "Hazards reward early decisions",
+  "lead": "Mountain hazards are shaped by location and conditions. Learn locally, check current forecasts, and turn around while options are still good.",
+  "hazards": [
+    { "name": "Avalanche terrain", "signal": "Recent avalanches · cracking · collapsing snow", "response": "Take a recognized avalanche course, check the local forecast, carry and practice with a beacon, shovel, and probe, and choose terrain appropriate to the conditions." },
+    { "name": "Rockfall & icefall", "signal": "Loose debris · warming temperatures · overhead exposure", "response": "Move efficiently through exposed zones, wear a helmet where appropriate, avoid stopping below hazards, and change plans when temperatures or conditions rise." },
+    { "name": "Weather & lightning", "signal": "Building cloud · rising wind · thunder", "response": "Check more than one forecast, set a turnaround time, and descend from ridges and exposed summits before storms arrive. If thunder is heard, seek safer terrain promptly." },
+    { "name": "Altitude & cold", "signal": "Headache · nausea · unusual fatigue · numbness", "response": "Ascend gradually, stay hydrated, keep warm, and monitor the whole party. Worsening altitude symptoms require descent; urgent symptoms need emergency care." }
+  ],
+  "notice": "This overview is educational, not a substitute for in-person instruction, local forecasts, or emergency services. Conditions and appropriate responses vary by mountain."
+}
