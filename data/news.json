@@ -1,0 +1,11 @@
+{
+  "eyebrow": "09 / Field dispatches",
+  "title": "Notes for the next mountain day",
+  "lead": "Evergreen reminders for planning a trip. Always confirm current conditions and access with local, authoritative sources.",
+  "dispatches": [
+    { "category": "Conditions", "title": "A forecast is a planning tool, not a promise", "summary": "Mountain weather can vary sharply by elevation and aspect. Check local forecasts close to departure and keep a lower-risk alternative in your plan." },
+    { "category": "Access", "title": "Check the latest access guidance", "summary": "Closures, permits, seasonal restrictions, and hut schedules change. Confirm details with land managers and local operators before setting out." },
+    { "category": "Stewardship", "title": "Leave the mountain better", "summary": "Pack out waste, respect wildlife and closures, keep noise low, and choose durable surfaces for breaks and camps." }
+  ],
+  "sourceNote": "This guide does not provide live forecasts, breaking news, route conditions, or emergency alerts."
+}

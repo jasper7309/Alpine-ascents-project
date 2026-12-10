@@ -1,0 +1,31 @@
+/*Extra features I added for the eProject requirements */
+body { padding-bottom: 42px; }
+.visitor-badge { display:flex; align-items:center; gap:8px; margin-left:auto; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); font-size:13px; white-space:nowrap; }
+.visitor-badge strong { color: var(--orange-deep); font-variant-numeric: tabular-nums; }
+.site-header__inner { gap: 14px; }
+.nav-link { transition: color .25s ease, opacity .25s ease; }
+.nav-link:hover { color: var(--orange-deep); }
+.nav-link.is-clicked, .nav-link[aria-current="location"] { color: var(--orange-deep); }
+.site-nav { transition: opacity .28s ease; }
+.site-nav.is-transitioning { opacity: .35; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.ticker { position: fixed; left:0; right:0; bottom:0; z-index: 1030; height: 38px; overflow:hidden; background: var(--navy-deep); color: var(--ink-on-dark); display:flex; align-items:center; font-size:13px; border-top:2px solid var(--orange); }
+.ticker__track { display:inline-block; white-space:nowrap; padding-left:100%; animation: tickerMove 28s linear infinite; }
+.ticker:hover .ticker__track { animation-play-state: paused; }
+@keyframes tickerMove { to { transform: translateX(-100%); } }
+#clubMap { height: 420px; border-radius: 10px; border:1px solid var(--line); margin: 6px 0 28px; z-index: 1; }
+.video-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:28px; }
+.video-card { position:relative; display:block; border-radius:10px; overflow:hidden; background:var(--navy-deep); color:#fff; }
+.video-card img { width:100%; height:170px; object-fit:cover; opacity:.65; transition: opacity .3s, transform .4s; }
+.video-card:hover img { opacity:.9; transform: scale(1.04); }
+.video-card span { display:block; padding:12px 14px; font-weight:600; }
+.video-card::after { content:"\25B6"; position:absolute; top:62px; left:50%; transform:translateX(-50%); font-size:28px; width:56px; height:56px; line-height:56px; text-align:center; border-radius:50%; background:rgba(240,122,43,.92); }
+.video-card iframe { width:100%; height:170px; border:0; }
+.gallery-tile { cursor: zoom-in; }
+.lightbox { position:fixed; inset:0; z-index:2000; background:rgba(8,16,30,.92); display:flex; align-items:center; justify-content:center; padding:24px; }
+.lightbox[hidden] { display:none; }
+.lightbox img { max-width:100%; max-height:90vh; border-radius:8px; }
+.lightbox button { position:absolute; top:14px; right:22px; border:0; background:none; color:#fff; font-size:40px; line-height:1; }
+.club-row a, .club-row__local { cursor:pointer; }
+@media (max-width: 575.98px) { .visitor-badge span { font-size:12px; } .ticker { font-size:12px; } }

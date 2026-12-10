@@ -1,0 +1,77 @@
+{
+  "eyebrow": "07 / Find your people",
+  "title": "A climbing community makes the mountains closer",
+  "lead": "Local clubs are one of the best places to learn, find partners, and contribute. These examples are starting points, not endorsements.",
+  "clubs": [
+    {
+      "name": "The Alpine Club",
+      "region": "United Kingdom",
+      "focus": "Mountaineering history, events, and community",
+      "url": "https://www.alpine-club.org.uk/",
+      "note": "Check the club calendar and membership information for current activities.",
+      "lat": 51.5253,
+      "lng": -0.0788
+    },
+    {
+      "name": "American Alpine Club",
+      "region": "United States",
+      "focus": "Climber education, community, and mountain access",
+      "url": "https://americanalpineclub.org/",
+      "note": "Local chapters and events vary by location.",
+      "lat": 39.7555,
+      "lng": -105.2211
+    },
+    {
+      "name": "Mountain Club of South Africa",
+      "region": "South Africa",
+      "focus": "Hiking, climbing, and mountain conservation",
+      "url": "https://www.mcsa.org.za/",
+      "note": "Regional sections organize activities across the country.",
+      "lat": -33.9577,
+      "lng": 18.4605
+    },
+    {
+      "name": "Swiss Alpine Club",
+      "region": "Switzerland",
+      "focus": "Huts, courses, and alpine safety across the Alps",
+      "url": "https://www.sac-cas.ch/",
+      "note": "Known for its network of mountain huts and member sections.",
+      "lat": 46.948,
+      "lng": 7.4474
+    },
+    {
+      "name": "Club Alpino Italiano",
+      "region": "Italy",
+      "focus": "Alpine and Apennine mountaineering, trails, and rescue support",
+      "url": "https://www.cai.it/",
+      "note": "Local sections run courses and group outings.",
+      "lat": 45.4642,
+      "lng": 9.19
+    },
+    {
+      "name": "Alpine Club of Canada",
+      "region": "Canada",
+      "focus": "Climbing, huts, and mountain culture in the Rockies",
+      "url": "https://www.alpineclubofcanada.ca/",
+      "note": "Sections across Canada host camps and training.",
+      "lat": 51.0892,
+      "lng": -115.3593
+    },
+    {
+      "name": "New Zealand Alpine Club",
+      "region": "New Zealand",
+      "focus": "Southern Alps climbing, huts, and community",
+      "url": "https://www.alpineclub.org.nz/",
+      "note": "Regional sections organise trips and skills courses.",
+      "lat": -43.5321,
+      "lng": 172.6362
+    },
+    {
+      "name": "A local mountaineering club",
+      "region": "Where you climb",
+      "focus": "Partners, instruction, and local knowledge",
+      "url": "",
+      "note": "Ask a regional climbing gym, guide association, or national mountaineering federation for a nearby group."
+    }
+  ]
+}
