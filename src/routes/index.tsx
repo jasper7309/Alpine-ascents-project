@@ -1,23 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import AlpineAscents from "@/components/alpine/AlpineAscents";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Alpine Ascents — Mountain craft, history & field guide" },
+      { name: "description", content: "An approachable field guide to mountaineering: climbing styles, skills, shelter, safety, history, and mountain community." },
+      { property: "og:title", content: "Alpine Ascents — Mountain craft, history & field guide" },
+      { property: "og:description", content: "Explore the craft, culture, and care behind a life in the mountains." },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=88" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=88" },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <AlpineAscents />;
 }
