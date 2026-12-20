@@ -56,11 +56,30 @@ $(function () {
       return wrap(intro(d) + '<div class="row g-3">' + h + '</div><p class="fine-print">' + d.note + '</p>');
     },
     clubs: function (d) {
+      /* Build a sorted, de-duplicated list of regions for the filter dropdown */
+      var regions = [];
+      d.clubs.forEach(function (c) {
+        if (c.region && regions.indexOf(c.region) === -1) regions.push(c.region);
+      });
+      regions.sort();
+
+      /* Region filter dropdown — "All" is the default option */
+      var filterHtml = '<div class="club-filter">' +
+        '<label for="clubRegionFilter" class="club-filter__label">Filter by region</label>' +
+        '<select id="clubRegionFilter" class="club-filter__select">' +
+        '<option value="">All</option>' +
+        regions.map(function (r) { return '<option value="' + r + '">' + r + '</option>'; }).join("") +
+        '</select></div>';
+
+      /* Build each club row, storing the region as a data attribute for filtering */
       var h = d.clubs.map(function (c) {
         var link = c.url ? '<a href="' + c.url + '" target="_blank" rel="noopener">Visit club <span aria-hidden="true">&nearr;</span></a>' : '<span class="club-row__local">Start close to home</span>';
-        return '<article class="club-row"><div class="club-row__main"><p class="club-row__region">' + c.region + '</p><h3>' + c.name + '</h3><p>' + c.focus + '</p></div><div class="club-row__aside"><p>' + c.note + '</p>' + link + '</div></article>';
+        return '<article class="club-row" data-region="' + c.region + '">' +
+          '<div class="club-row__main"><p class="club-row__region">' + c.region + '</p><h3>' + c.name + '</h3><p>' + c.focus + '</p></div>' +
+          '<div class="club-row__aside"><p>' + c.note + '</p>' + link + '</div></article>';
       }).join("");
-      return wrap(intro(d) + '<div id="clubMap" aria-label="Map of mountaineering clubs"></div><div class="club-list">' + h + '</div>');
+
+      return wrap(intro(d) + filterHtml + '<div id="clubMap" aria-label="Map of mountaineering clubs"></div><div class="club-list">' + h + '</div>');
     },
     stories: function (d) {
       var h = d.stories.map(function (s, i) {
@@ -101,7 +120,54 @@ $(function () {
         $("#home").html('<img class="hero-section__image" src="' + h.image + '" alt="' + h.imageAlt + '"><div class="hero-section__shade" aria-hidden="true"></div><div class="container hero-section__content"><p class="eyebrow eyebrow--light">' + h.eyebrow + '</p><h1>' + h.title + '</h1><p class="hero-section__lead">' + h.lead + '</p><a class="btn btn-accent hero-section__cta" href="#types">' + h.cta + '<span aria-hidden="true"> &searr;</span></a><p class="hero-section__location">' + h.location + '</p></div><a class="hero-section__scroll" href="#history" aria-label="Scroll to history"><span aria-hidden="true">&darr;</span></a>');
       }
       $("#" + name).html(render[name](d)).find(".container").addClass("reveal");
-      if (name === "clubs") initMap(d.clubs);
+      if (name === "clubs") {
+        initMap(d.clubs);
+
+        /* --- Club region filter: wire up the dropdown to show/hide rows and markers --- */
+        $("#clubRegionFilter").on("change", function () {
+          var chosen = $(this).val(); /* empty string means "All" */
+
+          /* Show or hide each club row based on the selected region */
+          $(".club-row").each(function () {
+            var rowRegion = $(this).data("region");
+            /* Show the row when no filter is active, or when the region matches */
+            $(this).toggle(chosen === "" || rowRegion === chosen);
+          });
+
+          /* Update the map: remove all current markers then re-add matching ones */
+          if (map) {
+            /* Remove every layer that is a marker (keep tile layers) */
+            map.eachLayer(function (layer) {
+              if (layer instanceof L.Marker || layer instanceof L.CircleMarker) {
+                map.removeLayer(layer);
+              }
+            });
+
+            /* Re-add markers for clubs that pass the filter */
+            d.clubs.forEach(function (c) {
+              if (c.lat === undefined) return; /* skip clubs with no coordinates */
+              if (chosen !== "" && c.region !== chosen) return; /* skip non-matching */
+              var pop = "<strong>" + c.name + "</strong><br>" + c.region + "<br>" + c.focus +
+                (c.url ? '<br><a href="' + c.url + '" target="_blank" rel="noopener">Visit club</a>' : "");
+              L.marker([c.lat, c.lng]).addTo(map).bindPopup(pop);
+            });
+
+            /* Re-add the user location marker if we have it */
+            if (userPos) addUserMarker();
+
+            /* Fit the map to the visible markers, or reset to the world view */
+            if (chosen !== "") {
+              var matching = d.clubs.filter(function (c) { return c.lat !== undefined && c.region === chosen; });
+              if (matching.length > 0) {
+                var bounds = matching.map(function (c) { return [c.lat, c.lng]; });
+                map.fitBounds(bounds, { padding: [40, 40], maxZoom: 7 });
+              }
+            } else {
+              map.setView([30, 10], 2); /* reset to the full-world view */
+            }
+          }
+        });
+      }
       observeReveal();
     }).fail(function () {
       $("#" + name).html('<div class="container"><p class="section-error">These notes could not be loaded. Run the site through a local web server (see README).</p></div>');
@@ -113,14 +179,42 @@ $(function () {
   function initMap(clubs) {
     if (!window.L || !document.getElementById("clubMap")) return;
     map = L.map("clubMap", { scrollWheelZoom: false }).setView([30, 10], 2);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+
+    /* Primary tile layer: OpenStreetMap */
+    var osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+    }).addTo(map);
+
+    /* Backup tile layer used only if OSM tiles fail to load */
+    var backupLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19,
+      attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; <a href='https://carto.com/attributions'>CARTO</a>"
+    });
+
+    /* If any OSM tile returns an error, switch to the CartoDB backup layer */
+    osmLayer.on("tileerror", function () {
+      if (map.hasLayer(osmLayer)) {
+        map.removeLayer(osmLayer);  /* drop the broken layer */
+        backupLayer.addTo(map);     /* add the backup in its place */
+      }
+    });
+
+    /* Add a marker for every club that has coordinates */
     clubs.forEach(function (c) {
       if (c.lat === undefined) return;
-      var pop = "<strong>" + c.name + "</strong><br>" + c.region + "<br>" + c.focus + (c.url ? '<br><a href="' + c.url + '" target="_blank" rel="noopener">Visit club</a>' : "");
+      var pop = "<strong>" + c.name + "</strong><br>" + c.region + "<br>" + c.focus +
+        (c.url ? '<br><a href="' + c.url + '" target="_blank" rel="noopener">Visit club</a>' : "");
       L.marker([c.lat, c.lng]).addTo(map).bindPopup(pop);
     });
+
     if (userPos) addUserMarker();
+
+    /* Fix grey tiles when the map container was not visible during initialisation.
+       We call invalidateSize after a short delay (covers most CSS transitions)
+       and again on window load (covers slow network / font render). */
     setTimeout(function () { map.invalidateSize(); }, 200);
+    window.addEventListener("load", function () { map && map.invalidateSize(); });
   }
   var userPos = null;
   function addUserMarker() {
@@ -188,4 +282,17 @@ $(function () {
   $(document).on("click", ".gallery-tile img", function () { $("#lightbox img").attr({ src: this.src, alt: this.alt }); $("#lightbox").prop("hidden", false); });
   $("#lightbox").on("click", function () { $(this).prop("hidden", true); });
   $(document).on("keydown", function (e) { if (e.key === "Escape") $("#lightbox").prop("hidden", true); });
+
+  /* Back-to-top button: show after scrolling 400 px, smooth-scroll to top on click */
+  $(window).on("scroll.btt", function () {
+    /* Show the button once the user is 400 px below the top */
+    if ($(this).scrollTop() > 400) {
+      $("#backToTop").addClass("is-visible");
+    } else {
+      $("#backToTop").removeClass("is-visible");
+    }
+  });
+  $("#backToTop").on("click", function () {
+    $("html, body").animate({ scrollTop: 0 }, 500); /* smooth scroll to the very top */
+  });
 });
