@@ -180,23 +180,24 @@ $(function () {
     if (!window.L || !document.getElementById("clubMap")) return;
     map = L.map("clubMap", { scrollWheelZoom: false }).setView([30, 10], 2);
 
-    /* Primary tile layer: OpenStreetMap */
-    var osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18,
-      attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+    /* Primary tile layer: CARTO light — clean, low-contrast base map */
+    var cartoLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd",           /* rotate across four CARTO subdomains for faster loading */
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
     }).addTo(map);
 
-    /* Backup tile layer used only if OSM tiles fail to load */
-    var backupLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19,
-      attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; <a href='https://carto.com/attributions'>CARTO</a>"
+    /* Backup tile layer: OpenStreetMap — only used if CARTO tiles fail */
+    var backupLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
     });
 
-    /* If any OSM tile returns an error, switch to the CartoDB backup layer */
-    osmLayer.on("tileerror", function () {
-      if (map.hasLayer(osmLayer)) {
-        map.removeLayer(osmLayer);  /* drop the broken layer */
-        backupLayer.addTo(map);     /* add the backup in its place */
+    /* If any CARTO tile returns an error, switch to the OSM backup layer */
+    cartoLayer.on("tileerror", function () {
+      if (map.hasLayer(cartoLayer)) {
+        map.removeLayer(cartoLayer); /* drop the broken CARTO layer */
+        backupLayer.addTo(map);      /* add OSM as the replacement */
       }
     });
 
